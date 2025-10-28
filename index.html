@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website (Perbaikan Blur Modal)</title>
+    <title>Website Final</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
@@ -13,8 +13,8 @@
         /* ================================
         BAGIAN CSS (TAMPILAN)
         ================================
+        (CSS Anda tidak berubah dari versi sebelumnya)
         */
-
         :root {
             --primary-color: #4363eb; --bg-light: #f8f9fa; --text-dark: #212529;
             --text-light: #ffffff; --border-color: #dee2e6; --card-bg: #ffffff;
@@ -39,10 +39,7 @@
         .admin-only:hover, .admin-only.active, .logout-link:hover { background-color: var(--danger-color) !important; color: var(--text-light) !important; }
         .admin-only:hover .fa-fw, .admin-only.active .fa-fw, .logout-link:hover .fa-fw { color: var(--text-light) !important; }
         .page-wrapper { margin-left: 0; transition: filter 0.3s ease-in-out, pointer-events 0.3s ease-in-out; display: flex; flex-direction: column; min-height: 100vh; }
-        
-        /* Blur saat sidebar terbuka */
         body.sidebar-open .page-wrapper { filter: blur(4px); user-select: none; pointer-events: none; }
-        
         .page-header { background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); height: 70px; display: flex; align-items: center; padding: 0 30px; padding-left: 80px; flex-shrink: 0; position: sticky; top: 0; z-index: 998; }
         .page-header h3 { margin: 0; font-size: 1.4rem; color: var(--text-dark); }
         .header-user-info { margin-left: auto; font-size: 0.95rem; color: var(--text-dark); }
@@ -53,19 +50,9 @@
         body.sidebar-open .sidebar { transform: translateX(0); }
         body.sidebar-open .sidebar-backdrop { display: block; opacity: 1; }
         body.sidebar-open #menu-toggle { left: 196px; }
-        
-        /* Modal */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 2000; display: none; align-items: center; justify-content: center; }
         .modal-overlay.show { display: flex; }
-        
-        /* PERBAIKAN DI SINI: Target page-wrapper saat modal terbuka */
-        body.modal-is-open .page-wrapper {
-            filter: blur(5px);
-            pointer-events: none; /* Mencegah interaksi dengan elemen di belakang modal */
-            user-select: none;
-            transition: filter 0.3s ease-in-out;
-        }
-
+        body.modal-is-open .page-wrapper { filter: blur(5px); pointer-events: none; user-select: none; transition: filter 0.3s ease-in-out; }
         .modal-content { background: var(--card-bg); padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative; }
         .modal-close-btn { position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 1.8rem; color: #aaa; cursor: pointer; transition: color 0.2s ease; }
         .modal-close-btn:hover { color: #333; }
@@ -198,7 +185,7 @@
         const SUPABASE_URL = 'https://nonwwwyjzqypzmgtbxad.supabase.co'; 
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5vbnd3d3lqenF5cHptZ3RieGFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE2MzkxNTAsImV4cCI6MjA3NzIxNTE1MH0.HnoCE0vknO8PGqjb7fq1ikDKZDQmWxvmAAKtuDMhDv8';
 
-        // Menggunakan cara inisialisasi yang benar dari CDN
+        // PERBAIKAN DI SINI: Inisialisasi yang benar
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 
@@ -230,21 +217,21 @@
             // --- Fungsi Utility ---
             function closeMenu() { document.body.classList.remove("sidebar-open"); }
             
-            // PERBAIKAN DI SINI: Tambahkan/Hapus kelas 'modal-is-open'
+            // PERBAIKAN DI SINI: Tambah/Hapus kelas 'modal-is-open'
             function showLoginModal() {
                 registerModal.classList.remove("show");
                 loginModal.classList.add("show");
-                document.body.classList.add('modal-is-open'); // <-- TAMBAH INI
+                document.body.classList.add('modal-is-open'); // <-- Tambah ini
             }
             function showRegisterModal() {
                 loginModal.classList.remove("show");
                 registerModal.classList.add("show");
-                document.body.classList.add('modal-is-open'); // <-- TAMBAH INI
+                document.body.classList.add('modal-is-open'); // <-- Tambah ini
             }
             function closeAllModals() {
                 loginModal.classList.remove("show");
                 registerModal.classList.remove("show");
-                document.body.classList.remove('modal-is-open'); // <-- TAMBAH INI
+                document.body.classList.remove('modal-is-open'); // <-- Tambah ini
             }
 
             // --- Logika Tombol Menu Toggle & Backdrop ---
@@ -339,7 +326,7 @@
                         password: password
                     });
                     if (error) throw error;
-                    closeAllModals(); // Panggil fungsi closeAllModals yang sudah dimodifikasi
+                    closeAllModals(); 
                     await loadUserData(data.user); 
                 } catch (error) {
                     console.error("Error login:", error.message);
@@ -352,7 +339,6 @@
             // --- Logika Form Topup (Tidak berubah) ---
             const formTopup = document.getElementById("form-topup");
             if (formTopup) {
-                // ... (Kode form topup Anda tetap sama) ...
                 const inputNominal = document.getElementById("nominal-topup");
                 const hasilDiv = document.getElementById("hasil-topup");
                 const MIN_TOPUP = 10000, MAX_TOPUP = 1000000;
@@ -383,7 +369,7 @@
             }
 
 
-            // --- Logika Modal Registrasi (Dengan localStorage & Supabase) ---
+            // --- Logika Modal Registrasi (Menggunakan Trigger Supabase) ---
             formRegister.addEventListener("submit", async function(event) {
                 event.preventDefault();
                 let isValid = true;
@@ -405,25 +391,30 @@
                 
                 if (isValid) {
                     try {
-                        const { data: authData, error: authError } = await supabaseClient.auth.signUp({ email: email, password: password });
+                        const { data: authData, error: authError } = await supabaseClient.auth.signUp({ 
+                            email: email, 
+                            password: password,
+                            options: { data: { nama: nama, kecamatan: kecamatan, nomor_whatsapp: wa, pin: pin } }
+                        });
                         if (authError) throw authError;
                         if (!authData || !authData.user) throw new Error("Gagal membuat user.");
-                        const userId = authData.user.id;
-                        const { error: profileError } = await supabaseClient.from('profiles').insert({ id: userId, nama: nama, kecamatan: kecamatan, nomor_whatsapp: wa, pin: pin, saldo: 0 });
-                        if (profileError) throw profileError;
                         
                         alert("Pendaftaran Berhasil! Silakan cek email Anda untuk verifikasi. Sekarang, silakan login.");
                         localStorage.setItem('hasRegistered', 'true');
-                        showLoginModal(); // Panggil fungsi yang benar
+                        showLoginModal(); 
 
                     } catch (error) {
-                        console.error(error);
-                        if (error.code === '23505' && error.message.includes('pin')) {
+                        console.error("Error Pendaftaran:", error);
+                        if (error.status === 429 || (error.message && error.message.toLowerCase().includes('rate limit'))) { 
+                             passwordError.innerHTML = "Terlalu banyak percobaan. Silakan coba lagi nanti. ("+ (error.message || 'Rate limit exceeded') +")";
+                             passwordError.classList.add("show");
+                        } else if (error.code === '23505' && error.message.includes('pin')) {
                             pinError.innerHTML = "PIN ini sudah digunakan."; pinError.classList.add("show");
-                        } else if (error.message.includes("User already registered")) {
+                        } else if (error.message && error.message.toLowerCase().includes("user already registered")) {
                             passwordError.innerHTML = "Email ini sudah terdaftar."; passwordError.classList.add("show");
                         } else {
-                            passwordError.innerHTML = "Terjadi kesalahan: " + error.message; passwordError.classList.add("show");
+                            passwordError.innerHTML = "Terjadi kesalahan pendaftaran: " + (error.message || "Unknown error");
+                            passwordError.classList.add("show");
                         }
                     }
                 }
@@ -439,13 +430,13 @@
                     if (session) {
                         console.log("Sesi ditemukan.");
                         await loadUserData(session.user);
-                        closeAllModals(); // Panggil fungsi yang benar
+                        closeAllModals(); 
                     } else {
                         console.log("Tidak ada sesi.");
                         if (localStorage.getItem('hasRegistered') === 'true') {
-                            showLoginModal(); // Panggil fungsi yang benar
+                            showLoginModal(); 
                         } else {
-                            showRegisterModal(); // Panggil fungsi yang benar
+                            showRegisterModal(); 
                         }
                     }
                 } catch(error) {
